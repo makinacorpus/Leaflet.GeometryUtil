@@ -69,7 +69,7 @@ L.GeometryUtil = L.extend(L.GeometryUtil || {}, {
             distanceStr;
         if (isMetric) {
             // show metres when distance is < 1km, then show km
-            if (distance > 1000) {
+            if (Math.abs(distance) > 1000) {
                 distanceStr = (distance  / 1000).toFixed(2) + ' km';
             }
             else {
@@ -78,7 +78,7 @@ L.GeometryUtil = L.extend(L.GeometryUtil || {}, {
         }
         else {
             distance *= 1.09361;
-            if (distance > 1760) {
+            if (Math.abs(distance) > 1760) {
                 distanceStr = (distance / 1760).toFixed(2) + ' miles';
             }
             else {
